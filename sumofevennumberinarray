@@ -1,0 +1,62 @@
+package array;
+
+import java.util.Arrays;
+import java.util.Scanner;
+
+//Calculate the sum of all even elements in an array.
+public class C1 {
+	public static int count(int[] arr)
+	{
+		int count=0;
+		for(int i=0;i<=arr.length-1;i++)
+		{
+			if(arr[i]%2==0)
+			{
+				count++;
+			}
+		}
+		return count;
+	}
+	public static int[] even(int[] arr)
+	{
+		int count=count(arr);
+		int[] brr=new int[count];
+		int index=0;
+		for(int i=0;i<=arr.length-1;i++)
+		{
+			if(arr[i]%2==0)
+			{
+				brr[index]=arr[i];
+				index++;
+			}
+		}
+		return brr;
+	}
+public static void main(String[] args) {
+	Scanner sc=new Scanner(System.in);
+	System.out.println("Enter the size:");
+	int size=sc.nextInt();
+	int[] arr=new int[size];
+	for(int i=0;i<=arr.length-1;i++)
+	{
+		System.out.println("Enter the index size:"+i);
+		arr[i]=sc.nextInt();
+	}
+	System.out.print("[");
+	for(int i=0;i<=arr.length-1;i++)
+	{
+		if(i==arr.length-1)
+		{
+			System.out.print(arr[i]);
+		}
+		else
+		{
+			System.out.print(arr[i]+",");
+		}
+	}
+	System.out.print("]");
+	System.out.println();
+	int[] brr=even(arr);
+	System.out.println(Arrays.toString(brr));
+}
+}
